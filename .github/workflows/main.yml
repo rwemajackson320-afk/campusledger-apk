@@ -25,10 +25,13 @@ jobs:
           echo "Using SDK: $SDK_DIR"
           echo "sdk.dir=$SDK_DIR" > local.properties
 
-      - name: Generate Gradle Wrapper if missing
+      - name: Ensure Gradle Wrapper exists
         run: |
           if [ ! -f "./gradlew" ]; then
-            gradle wrapper --gradle-version 8.7
+            curl -sSL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o gradle.zip
+            unzip -q gradle.zip
+            ./gradle-8.7/bin/gradle wrapper --gradle-version 8.7
+            rm -rf gradle.zip gradle-8.7
           fi
           chmod +x gradlew
 
