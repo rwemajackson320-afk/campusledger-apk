@@ -19,11 +19,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Create local.properties
-        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+      - name: Configure Android SDK path
+        run: |
+          SDK_DIR="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          echo "Using SDK: $SDK_DIR"
+          echo "sdk.dir=$SDK_DIR" > local.properties
 
       - name: Generate Gradle Wrapper if missing
         run: |
